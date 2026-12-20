@@ -119,6 +119,11 @@ sudo netfilter-persistent save
 #start persistent rules
  sudo systemctl start netfilter-persistent
 
+#set interface to master mode
+ sudo ip link set wlan0 down
+ sudo iw dev wlan0 set type __ap
+ sudo ip link set wlan0 up
+
 #make sure wifi adapter is set to mastered mode instead of managed.
   iwconfig adapername
 

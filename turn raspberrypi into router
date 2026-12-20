@@ -119,7 +119,7 @@ sudo netfilter-persistent save
 #start persistent rules
  sudo systemctl start netfilter-persistent
 
-#make sure wifi adapter is set to monitor/mastered mode instead of managed.
+#make sure wifi adapter is set to mastered mode instead of managed.
   iwconfig adapername
 
 #IF ITS STILL IN MANAGED MODE FORCE IT INTO MONITOR/MASTERED

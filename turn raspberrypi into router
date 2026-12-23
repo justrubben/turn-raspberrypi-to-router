@@ -178,9 +178,17 @@ sudo netfilter-persistent save
  WantedBy=multi-user.target
 
  #save and exit
+
+#enable these configurations
+ sudo systemctl daemon-reload
+ sudo systemctl enable wlan0-unmanaged.service
+ sudo systemctl enable hostapd
+ sudo systemctl enable dnsmasq
  
-#restart NetworkManager and hostapd
+#restart services
  sudo systemctl restart NetworkManager
+ sudo systemctl restart wlan0-unmanaged.service
  sudo systemctl restart hostapd
+ sudo systemctl restart dnsmasq
 
 #check if adapter is in monitor/master mode again

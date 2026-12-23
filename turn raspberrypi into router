@@ -148,6 +148,37 @@ sudo netfilter-persistent save
  [Install]
  WantedBy=multi-user.target
 
+ #prevent network manager from taking over what rebooting or ignoring network adapter configuring file
+ sudo nano /etc/NetworkManager/NetworkManger.conf
+
+ #add
+ [Keyfile]
+ unmanaged-devices=interface-name:wlan0
+
+ #save and close
+
+ #modify network manager service file
+ sudo nano /etc/systemd/system/wlan0-unmanaged.service
+
+ #add
+ [Unit]
+ Description=Configure wlan0 before hostapd
+ Before=hostapd.service dnsmasq.service
+ After=NetworkManager.service
+ Wants=NetworkManager.service
+
+ [Service]
+ Type=oneshot
+ ExecStart=/usr/bin/nmcli device set wlan0 managed no
+ ExecStart=/usr/sbin/ip link set wlan0 up
+ ExecStart=/usr/sbin/ip addr replace 192.168.2.1/24 dev wlan0
+ RemainAfterExit=yes
+
+ [Install]
+ WantedBy=multi-user.target
+
+ #save and exit
+ 
 #restart NetworkManager and hostapd
  sudo systemctl restart NetworkManager
  sudo systemctl restart hostapd

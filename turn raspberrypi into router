@@ -130,29 +130,11 @@ sudo netfilter-persistent save
 #IF ITS STILL IN MANAGED MODE FORCE IT INTO MONITOR/MASTERED
  sudo nmcli device set wlan0 managed no
 
-#create config file to make AP mode perment when device reboots and set static ip(not NetworkManager or systemd-networkd)
- sudo nano /etc/systemd/system/wlan0-unmanaged.service
-
-#add:
- [Unit]
- Description=Set wlan0 unmanaged before hostapd
- Before=hostapd.service
- After=NetworkManager.service
- Wants=NetworkManager.service
-
- [Service]
- Type=oneshot
- ExecStart=/usr/bin/nmcli device set wlan0 managed no
- ExecStart=/sbin/ip addr add 192.168.2.1/24 dev wlan0
-
- [Install]
- WantedBy=multi-user.target
-
  #prevent network manager from taking over what rebooting or ignoring network adapter configuring file
  sudo nano /etc/NetworkManager/NetworkManger.conf
 
  #add
- [Keyfile]
+ [keyfile]
  unmanaged-devices=interface-name:wlan0
 
  #save and close
